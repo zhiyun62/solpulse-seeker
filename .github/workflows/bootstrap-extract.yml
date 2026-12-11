@@ -1,0 +1,21 @@
+name: bootstrap-extract
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract source archive
+        run: |
+          set -e
+          unzip -o superteam-seeker-source.zip
+          rm superteam-seeker-source.zip .github/workflows/bootstrap-extract.yml
+          chmod +x gradlew
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add SolPulse Seeker source"
+          git push origin HEAD:main
