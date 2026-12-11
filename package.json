@@ -1,0 +1,21 @@
+{
+  "name": "solpulse-seeker",
+  "scripts": {
+    "build": "./gradlew build",
+    "ci": "npm run build",
+    "test": "./gradlew test"
+  },
+  "description": "SolPulse Seeker: native Android (Kotlin Compose) Solana ecosystem market pulse with CoinGecko data, on-device price alerts, and Seeker Connect wallet signing.",
+  "displayName": "SolPulse Seeker",
+  "keywords": [
+    "android",
+    "jetpack-compose",
+    "kotlin",
+    "mobile-wallet-adapter",
+    "seeker-connect",
+    "solana"
+  ],
+  "private": true,
+  "usecase": "Mobile",
+  "version": "1.0.0"
+}

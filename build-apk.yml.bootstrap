@@ -1,0 +1,68 @@
+name: Build APK
+
+# Cloud build for SolPulse Seeker. The dev environment has no local
+# Java/Android SDK, so GitHub Actions produces the installable APK:
+#  - every push / manual run uploads a debug APK as a workflow artifact
+#  - pushing a tag like v1.0 also attaches the APK to a GitHub Release,
+#    which is the stable install link referenced from the README.
+# Debug signing is used on purpose: the APK is sideload-installable for
+# judges (Seeker / emulator) without any keystore secret in the repo.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform 37 and build-tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest --stacktrace
+
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+
+      - name: Rename APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/solpulse-seeker-debug.apk
+          ls -lh dist/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: solpulse-seeker-debug-apk
+          path: dist/solpulse-seeker-debug.apk
+          if-no-files-found: error
+
+      - name: Attach APK to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/solpulse-seeker-debug.apk
+          generate_release_notes: true
