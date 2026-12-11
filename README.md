@@ -11,7 +11,7 @@ Built for the CoinGecko × Superteam **Long Tail — Seeker Mobile** track.
 
 ## Install the APK
 
-- **GitHub Release (stable link):** <APK_RELEASE_URL>
+- **GitHub Release (stable link):** <https://github.com/zhiyun62/solpulse-seeker/releases/download/v1.0/solpulse-seeker-debug.apk>
   (attached as `solpulse-seeker-debug.apk`; debug-signed for sideloading on
   Seeker or an emulator — enable "install unknown apps" for your browser /
   file manager if Android asks)
