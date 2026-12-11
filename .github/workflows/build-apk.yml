@@ -31,7 +31,7 @@ jobs:
           java-version: "21"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install Android platform 37 and build-tools
         run: |
@@ -60,8 +60,8 @@ jobs:
           path: dist/solpulse-seeker-debug.apk
           if-no-files-found: error
 
-      - name: Attach APK to GitHub Release (tags only)
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Attach APK to release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: dist/solpulse-seeker-debug.apk
